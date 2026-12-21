@@ -28,6 +28,8 @@ func NewRouter(checks Checks, allowedOrigins []string, logger *slog.Logger) http
 	router.Use(middleware.AccessLog(logger))
 
 	health := newHealthHandler(checks)
+	router.Get("/swagger/", swaggerUI)
+	router.Get("/openapi.yaml", openAPISpec)
 	router.Get("/health", health.all)
 	router.Get("/health/db", health.database)
 	router.Get("/health/redis", health.redis)

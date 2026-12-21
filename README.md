@@ -9,6 +9,7 @@ These ports avoid existing applications on this machine:
 | Service | Address |
 | --- | --- |
 | Go API | `http://localhost:8083` |
+| Swagger UI | `http://localhost:8084` |
 | React/Vite | `http://localhost:5174` |
 | PostgreSQL | `localhost:5435` |
 | Redis | `localhost:6382` |
@@ -50,6 +51,8 @@ npm run dev
 The frontend reads `VITE_API_BASE_URL` and `VITE_PORT` from its local `.env`. The backend reads its connection settings and allowed origins from the backend `.env`. Keep local `.env` files private; `.env.example` files contain placeholders.
 
 ## Health and checks
+
+Open `http://localhost:8084` to explore the API in the Swagger UI Docker container. It serves the OpenAPI document from `internal/api/docs/openapi.yaml`. The API also serves the Swagger UI at `http://localhost:8083/swagger/` and the OpenAPI document at `http://localhost:8083/openapi.yaml` (the embedded UI uses unpkg assets).
 
 The API checks PostgreSQL, authenticated Redis, and Kafka connectivity during startup. Health routes probe their corresponding service and return `503` when it is unavailable:
 

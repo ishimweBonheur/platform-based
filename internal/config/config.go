@@ -66,7 +66,7 @@ func Load() (Config, error) {
 		brokers = append(brokers, broker)
 	}
 
-	origins := splitList(valueOrDefault("CORS_ALLOWED_ORIGINS", "http://localhost:5174"))
+	origins := splitList(valueOrDefault("CORS_ALLOWED_ORIGINS", "http://localhost:5174,http://localhost:8084"))
 	for _, origin := range origins {
 		parsedOrigin, err := url.Parse(origin)
 		if err != nil ||

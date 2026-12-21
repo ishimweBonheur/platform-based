@@ -1,6 +1,19 @@
 name: secureauth
 
 services:
+  swagger-ui:
+    image: swaggerapi/swagger-ui:latest
+    container_name: secureauth-swagger-ui
+    restart: unless-stopped
+    ports:
+      - "8084:8080"
+    environment:
+      SWAGGER_JSON: /openapi.yaml
+    volumes:
+      - ./internal/api/docs/openapi.yaml:/openapi.yaml:ro
+    networks:
+      - secureauth-network
+
   postgres:
     image: postgres:17-alpine
     container_name: secureauth-postgres

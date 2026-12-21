@@ -1,0 +1,98 @@
+openapi: 3.0.3
+info:
+  title: SecureAuth API
+  version: 0.1.0
+  description: Current API endpoints for service health checks. Authentication endpoints are not implemented yet.
+servers:
+  - url: http://localhost:8083
+    description: Local development API
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Check all service dependencies
+      description: Checks PostgreSQL, Redis, and Kafka and reports each result.
+      responses:
+        '200':
+          description: All dependencies are available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                status: ok
+                checks:
+                  db: ok
+                  redis: ok
+                  kafka: ok
+        '503':
+          description: One or more dependencies are unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /health/db:
+    get:
+      operationId: getDatabaseHealth
+      summary: Check PostgreSQL connectivity
+      responses:
+        '200':
+          description: PostgreSQL is available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: PostgreSQL is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /health/redis:
+    get:
+      operationId: getRedisHealth
+      summary: Check Redis connectivity
+      responses:
+        '200':
+          description: Redis is available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: Redis is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /health/kafka:
+    get:
+      operationId: getKafkaHealth
+      summary: Check Kafka connectivity
+      responses:
+        '200':
+          description: Kafka is available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: Kafka is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      required: [status, checks]
+      properties:
+        status:
+          type: string
+          enum: [ok, unavailable]
+        checks:
+          type: object
+          additionalProperties:
+            type: string
+            enum: [ok, unavailable]
